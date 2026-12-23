@@ -1,0 +1,39 @@
+{
+  "description": "Fit, bootstrap and scores of one comparison. Group is 0 or 1; the covariates are columns of the records table.",
+  "wavelet_fc_h5": "/path/to/wavelet_fc.h5",
+  "h5_dataset": "correlation",
+  "records_csv": "/path/to/records.csv",
+  "n_regions": 116,
+  "covariates": ["age_z", "sex_M"],
+  "output_dir": "/path/to/output",
+  "parameters": {
+    "n_wavelets": 3,
+    "alpha": 0.9,
+    "shrinkage": 0.1,
+    "n_starts": 5,
+    "lambda_min": 0.03,
+    "lambda_max": 1,
+    "lambda_count": 16,
+    "max_iter": 2000,
+    "tol": 0.0001,
+    "coefficient_tol": 0.001,
+    "tss_guard": 0.05,
+    "dfd_threshold": 2,
+    "max_components": 30,
+    "seed": 42,
+    "cores": 1,
+    "selection": {
+      "tss_min": 0.05,
+      "r2_fraction": 0.7,
+      "r2_min_tiers": null,
+      "r2_min_by_component": null,
+      "near_best_margin": null
+    }
+  },
+  "bootstrap": {
+    "B": 1000,
+    "seed": 0,
+    "resampling": "subject",
+    "views": ["stage"]
+  }
+}

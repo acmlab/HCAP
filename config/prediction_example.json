@@ -1,0 +1,22 @@
+{
+  "description": "Prediction of a score from the features of several methods. Each feature file has a column subject_id and one column per feature.",
+  "cohort_csv": "/path/to/cohort.csv",
+  "outcome": "score",
+  "baseline": ["age", "sex"],
+  "features": {
+    "HCAP": ["/path/to/output/scores/scores_wavelet.csv"],
+    "CAP": ["/path/to/cap_scores.csv"],
+    "PCA": ["/path/to/pca_scores.csv"]
+  },
+  "reference": "HCAP",
+  "regressors": ["OLS", "Ridge", "SVR", "XGBoost", "RF"],
+  "n_folds": 5,
+  "seed": 0,
+  "n_jobs": 1,
+  "bootstrap": {
+    "cross_validated": 10000,
+    "in_sample": {"OLS": 10000, "Ridge": 10000, "SVR": 1000, "XGBoost": 1000, "RF": 1000}
+  },
+  "save_predictions": false,
+  "output_dir": "/path/to/output/prediction"
+}
